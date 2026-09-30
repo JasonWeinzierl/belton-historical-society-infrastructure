@@ -222,8 +222,3 @@ module "me" {
 
   key_vault_id = module.key_vault.key_vault_id
 }
-
-output "client_insights_endpoint" {
-  description = "The proxied Application Insights endpoint for the browser client."
-  value       = module.insights.client_ingestion_endpoint
-}
