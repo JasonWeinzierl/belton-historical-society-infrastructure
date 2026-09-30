@@ -1,0 +1,56 @@
+terraform {
+  required_version = "~>1.5.7"
+
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~>5.6.0"
+    }
+
+    github = {
+      source  = "integrations/github"
+      version = "~>6.9.0"
+    }
+  }
+}
+
+data "github_repository" "this" {
+  full_name = var.github_repo_full_name
+}
+
+resource "azurerm_static_web_app" "this" {
+  name                = var.app_name
+  resource_group_name = var.resource_group_name
+  location            = var.location
+
+  sku_tier = "Free"
+  sku_size = "Free"
+
+  app_settings = {
+    APPLICATIONINSIGHTS_CONNECTION_STRING = var.insights_conn_str
+  }
+
+  lifecycle {
+    ignore_changes = [
+      # Managed by Application Insights.
+      tags["hidden-link: /app-insights-conn-string"],
+      tags["hidden-link: /app-insights-instrumentation-key"],
+      tags["hidden-link: /app-insights-resource-id"],
+      # Managed by GitHub Actions.
+      repository_branch,
+      repository_url,
+    ]
+  }
+}
+
+resource "github_repository_environment" "this" {
+  repository  = data.github_repository.this.name
+  environment = var.environment
+}
+
+resource "github_actions_environment_secret" "api_key" {
+  repository      = data.github_repository.this.name
+  environment     = github_repository_environment.this.environment
+  secret_name     = var.github_deploy_secret_name
+  plaintext_value = azurerm_static_web_app.this.api_key
+}

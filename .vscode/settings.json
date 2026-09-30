@@ -3,7 +3,8 @@
         "Belton",
         "Namecheap",
         "SendGrid",
-        "tfvars"
+        "tfvars",
+        "Weinzierl"
     ],
     "[opentofu][opentofu-vars]": {
         "editor.defaultFormatter": "opentofu.vscode-opentofu",
