@@ -52,6 +52,9 @@ resource "azurerm_api_management_api_policy" "insights_proxy" {
       <allowed-headers>
         <header>*</header>
       </allowed-headers>
+			<expose-headers>
+				<header>*</header>
+			</expose-headers>
     </cors>
   </inbound>
   <backend>
