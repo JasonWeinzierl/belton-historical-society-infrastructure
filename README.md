@@ -69,7 +69,7 @@ Namecheap API Access must be enabled.
 1. Go to Profile -> Tools -> API Access
 2. Set API Access to ON
 3. Use the given API Key for NAMECHEAP_API_KEY
-4. Add your current machine's API address to the whitelist.
+4. Add your current machine's IP address to the whitelist.
 
 #### DNS propagation
 
