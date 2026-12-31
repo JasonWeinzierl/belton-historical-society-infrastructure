@@ -171,12 +171,16 @@ module "web_apps" {
 module "bhs_static" {
   source = "../../modules/static_app"
 
-  environment           = "staging"
-  location              = azurerm_resource_group.bhs.location
-  resource_group_name   = azurerm_resource_group.bhs.name
-  insights_conn_str     = module.insights.web_insights_conn_str
-  app_name              = "staging-bhs-static"
-  github_repo_full_name = "JasonWeinzierl/bhs-astro"
+  environment               = "staging"
+  location                  = azurerm_resource_group.bhs.location
+  resource_group_name       = azurerm_resource_group.bhs.name
+  insights_conn_str         = module.insights.web_insights_conn_str
+  app_name                  = "staging-bhs-static"
+  github_repo_full_name     = "JasonWeinzierl/bhs-astro"
+  sendgrid_api_key          = module.web_apps.bhs_web_sendgrid_api_key
+  contact_to_addresses      = "weinzierljason@gmail.com"
+  contact_from_address      = "contact@beltonhistoricalsociety.org"
+  contact_container_sas_url = "${module.private_storage.contact_submissions_url}?${module.private_storage.contact_form_sas}"
 }
 
 # TODO: set up the A record for the root domain.

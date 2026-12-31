@@ -28,3 +28,25 @@ variable "github_repo_full_name" {
   description = "The GitHub repository deploying the static app."
   type        = string
 }
+
+variable "sendgrid_api_key" {
+  description = "The API key for SendGrid."
+  type        = string
+  sensitive   = true
+}
+
+variable "contact_to_addresses" {
+  description = "The email address(es) to send contact form submissions to. Comma-separated."
+  type        = string
+}
+
+variable "contact_from_address" {
+  description = "The email address to send contact form submissions from."
+  type        = string
+}
+
+variable "contact_container_sas_url" {
+  description = "The SAS URL for the contact container."
+  type        = string
+  sensitive   = true
+}

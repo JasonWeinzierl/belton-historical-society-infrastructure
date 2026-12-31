@@ -28,6 +28,11 @@ resource "azurerm_static_web_app" "this" {
 
   app_settings = {
     APPLICATIONINSIGHTS_CONNECTION_STRING = var.insights_conn_str
+
+    SENDGRID_API_KEY          = var.sendgrid_api_key
+    CONTACT_TO_ADDRESSES      = var.contact_to_addresses
+    CONTACT_FROM_ADDRESS      = var.contact_from_address
+    CONTACT_CONTAINER_SAS_URL = var.contact_container_sas_url
   }
 
   lifecycle {
