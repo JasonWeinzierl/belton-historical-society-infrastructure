@@ -51,6 +51,17 @@ resource "azurerm_static_web_app" "this" {
 resource "github_repository_environment" "this" {
   repository  = data.github_repository.this.name
   environment = var.environment
+
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+resource "github_repository_environment_deployment_policy" "main" {
+  repository     = data.github_repository.this.name
+  environment    = github_repository_environment.this.environment
+  branch_pattern = "main"
 }
 
 resource "github_actions_environment_secret" "api_key" {
