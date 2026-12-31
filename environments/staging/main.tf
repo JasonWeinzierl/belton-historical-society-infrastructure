@@ -180,7 +180,7 @@ module "bhs_static" {
   sendgrid_api_key          = module.web_apps.bhs_web_sendgrid_api_key
   contact_to_addresses      = "weinzierljason@gmail.com"
   contact_from_address      = "contact@beltonhistoricalsociety.org"
-  contact_container_sas_url = "${module.private_storage.contact_submissions_url}?${module.private_storage.contact_form_sas}"
+  contact_container_sas_url = "${module.private_storage.contact_submissions_url}${module.private_storage.contact_form_sas}"
 }
 
 # TODO: set up the A record for the root domain.
