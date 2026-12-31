@@ -21,6 +21,5 @@ resource "azurerm_application_insights" "bhs" {
   location            = var.location
   workspace_id        = azurerm_log_analytics_workspace.bhs.id
 
-  application_type    = "web"
-  sampling_percentage = 0
+  application_type = "web"
 }
