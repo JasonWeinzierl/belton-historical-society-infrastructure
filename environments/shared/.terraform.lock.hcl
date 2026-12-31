@@ -2,8 +2,7 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.opentofu.org/digitalocean/digitalocean" {
-  version     = "2.71.0"
-  constraints = "~> 2.71.0"
+  version = "2.71.0"
   hashes = [
     "h1:2qBYFY0G32noDW35XNxQYusja0q5juw4L8pDt84fGb8=",
     "h1:9gkfIl8OXugQiFMtie0RyVRO4386ayfxX0G4AKC38SU=",

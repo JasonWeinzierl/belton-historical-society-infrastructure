@@ -31,11 +31,6 @@ terraform {
       source  = "namecheap/namecheap"
       version = "~>2.2.0"
     }
-
-    digitalocean = {
-      source  = "digitalocean/digitalocean"
-      version = "~>2.71.0"
-    }
   }
 
   backend "azurerm" {
@@ -59,8 +54,6 @@ provider "azuread" {}
 provider "sendgrid" {}
 
 provider "namecheap" {}
-
-provider "digitalocean" {}
 
 data "github_repository" "bhs" {
   full_name = "JasonWeinzierl/BHS.NET"
