@@ -18,6 +18,18 @@ resource "azurerm_storage_account" "bhs" {
   account_replication_type         = "LRS"
   cross_tenant_replication_enabled = true
   allow_nested_items_to_be_public  = true
+
+  blob_properties {
+    versioning_enabled = true
+
+    delete_retention_policy {
+      days = 14
+    }
+
+    container_delete_retention_policy {
+      days = 14
+    }
+  }
 }
 
 resource "azurerm_storage_container" "bhs_photos" {
