@@ -28,8 +28,3 @@ variable "github_repo_full_name" {
   description = "The GitHub repository deploying the static app."
   type        = string
 }
-
-variable "github_deploy_secret_name" {
-  description = "The name of the secret to add to the GitHub repo for deployment via Azure/static-web-apps-deploy."
-  type        = string
-}

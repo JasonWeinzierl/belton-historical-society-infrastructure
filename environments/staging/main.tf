@@ -163,13 +163,12 @@ module "web_apps" {
 module "bhs_static" {
   source = "../../modules/static_app"
 
-  environment               = "staging"
-  location                  = azurerm_resource_group.bhs.location
-  resource_group_name       = azurerm_resource_group.bhs.name
-  insights_conn_str         = module.insights.web_insights_conn_str
-  app_name                  = "staging-bhs-static"
-  github_repo_full_name     = "JasonWeinzierl/bhs-astro"
-  github_deploy_secret_name = "AZURE_STATIC_WEB_APPS_API_TOKEN"
+  environment           = "staging"
+  location              = azurerm_resource_group.bhs.location
+  resource_group_name   = azurerm_resource_group.bhs.name
+  insights_conn_str     = module.insights.web_insights_conn_str
+  app_name              = "staging-bhs-static"
+  github_repo_full_name = "JasonWeinzierl/bhs-astro"
 }
 
 # TODO: set up the A record for the root domain.

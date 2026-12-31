@@ -49,8 +49,15 @@ resource "github_repository_environment" "this" {
 }
 
 resource "github_actions_environment_secret" "api_key" {
-  repository      = data.github_repository.this.name
-  environment     = github_repository_environment.this.environment
-  secret_name     = var.github_deploy_secret_name
-  plaintext_value = azurerm_static_web_app.this.api_key
+  repository  = data.github_repository.this.name
+  environment = github_repository_environment.this.environment
+  secret_name = "AZURE_STATIC_WEB_APPS_API_TOKEN"
+  value       = azurerm_static_web_app.this.api_key
+}
+
+resource "github_actions_environment_variable" "insights_conn_str" {
+  repository    = data.github_repository.this.name
+  environment   = github_repository_environment.this.environment
+  variable_name = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+  value         = var.insights_conn_str
 }
