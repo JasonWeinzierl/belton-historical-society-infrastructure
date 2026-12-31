@@ -144,6 +144,7 @@ module "insights" {
   client_origins = [
     "https://beltonhistoricalsociety.org",
     "https://www.beltonhistoricalsociety.org",
+    "https://thankful-flower-01475cb10.2.azurestaticapps.net",
   ]
 }
 

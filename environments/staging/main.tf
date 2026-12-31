@@ -143,6 +143,7 @@ module "insights" {
   publisher_email     = "admin@beltonhistoricalsociety.org"
   client_origins = [
     "https://staging.beltonhistoricalsociety.org",
+    "https://gray-river-05b393310.6.azurestaticapps.net",
   ]
 }
 
