@@ -33,3 +33,10 @@ resource "azurerm_storage_container" "bhs_videos" {
 
   container_access_type = "blob"
 }
+
+resource "azurerm_storage_container" "bhs_documents" {
+  name               = "documents"
+  storage_account_id = azurerm_storage_account.bhs.id
+
+  container_access_type = "blob"
+}
