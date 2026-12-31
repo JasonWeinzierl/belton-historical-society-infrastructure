@@ -126,6 +126,14 @@ module "public_storage" {
   storage_account_name = "stagebhsstorage"
 }
 
+module "private_storage" {
+  source = "../../modules/private_storage"
+
+  location             = azurerm_resource_group.bhs.location
+  resource_group_name  = azurerm_resource_group.bhs.name
+  storage_account_name = "stbhsprivatestage"
+}
+
 module "insights" {
   source = "../../modules/insights"
 
