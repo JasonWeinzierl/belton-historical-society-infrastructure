@@ -41,3 +41,15 @@ resource "azurerm_role_assignment" "bhs_appcs_dataowner" {
   role_definition_name = "App Configuration Data Owner"
   principal_id         = data.azurerm_client_config.current.object_id
 }
+
+resource "azurerm_monitor_action_group" "bhs" {
+  name                = "bhs-shared-web-ag"
+  resource_group_name = azurerm_resource_group.bhs_shared.name
+  short_name          = "bhs-web"
+
+  email_receiver {
+    name                    = "webmaster"
+    email_address           = "admin@beltonhistoricalsociety.org"
+    use_common_alert_schema = true
+  }
+}

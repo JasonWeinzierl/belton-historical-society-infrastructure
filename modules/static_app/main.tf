@@ -84,3 +84,39 @@ resource "github_actions_environment_variable" "insights_proxy_url" {
   variable_name = "APPLICATIONINSIGHTS_PROXY_URL"
   value         = var.insights_proxy_url
 }
+
+resource "azurerm_monitor_metric_alert" "contact_form_failed" {
+  name                = "bhs-${var.environment}-contact-form-failed"
+  resource_group_name = var.resource_group_name
+  description         = "The contact form errored."
+
+  scopes      = [var.insights_id]
+  severity    = 1
+  frequency   = "PT5M"
+  window_size = "PT15M"
+
+  criteria {
+    metric_namespace = "Microsoft.Insights/components"
+    # The Functions host records a returned 500 as a success, so requests/failed misses it.
+    metric_name = "requests/count"
+    aggregation = "Count"
+    operator    = "GreaterThan"
+    threshold   = 0
+
+    dimension {
+      name     = "cloud/roleName"
+      operator = "Include"
+      values   = [azurerm_static_web_app.this.name]
+    }
+
+    dimension {
+      name     = "request/resultCode"
+      operator = "StartsWith"
+      values   = ["5"]
+    }
+  }
+
+  action {
+    action_group_id = var.alert_action_group_id
+  }
+}

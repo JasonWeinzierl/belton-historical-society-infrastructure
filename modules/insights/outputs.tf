@@ -1,3 +1,8 @@
+output "web_insights_id" {
+  description = "The resource ID of a 'web' Application Insights instance."
+  value       = azurerm_application_insights.bhs.id
+}
+
 output "web_insights_conn_str" {
   description = "The connection string for a 'web' Application Insights instance."
   value       = azurerm_application_insights.bhs.connection_string

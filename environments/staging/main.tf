@@ -68,6 +68,11 @@ data "azurerm_app_configuration" "bhs" {
   resource_group_name = data.azurerm_resource_group.bhs_shared.name
 }
 
+data "azurerm_monitor_action_group" "bhs" {
+  name                = "bhs-shared-web-ag"
+  resource_group_name = data.azurerm_resource_group.bhs_shared.name
+}
+
 resource "azurerm_resource_group" "bhs" {
   name     = "bhs-staging-web-rg"
   location = "centralus"
@@ -170,6 +175,8 @@ module "bhs_static" {
   resource_group_name       = azurerm_resource_group.bhs.name
   insights_conn_str         = module.insights.web_insights_conn_str
   insights_proxy_url        = module.insights.client_ingestion_endpoint
+  insights_id               = module.insights.web_insights_id
+  alert_action_group_id     = data.azurerm_monitor_action_group.bhs.id
   app_name                  = "staging-bhs-static"
   github_repo_full_name     = "JasonWeinzierl/bhs-astro"
   sendgrid_api_key          = module.web_apps.bhs_web_sendgrid_api_key

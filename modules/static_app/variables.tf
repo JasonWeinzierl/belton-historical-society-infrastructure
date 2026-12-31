@@ -19,6 +19,16 @@ variable "insights_conn_str" {
   sensitive   = true
 }
 
+variable "insights_id" {
+  description = "The resource ID of the Application Insights instance receiving the app's API telemetry."
+  type        = string
+}
+
+variable "alert_action_group_id" {
+  description = "The resource ID of the action group notified when the app's API fails."
+  type        = string
+}
+
 variable "insights_proxy_url" {
   description = "The proxy URL for the Application Insights client ingestion endpoint."
   type        = string
