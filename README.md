@@ -32,7 +32,7 @@ Populate environment variables:
 
 * ARM_ACCESS_KEY
 * ARM_SUBSCRIPTION_ID
-* GITHUB_TOKEN
+* GITHUB_TOKEN (classic token with `repo` scope)
 * AUTH0_DOMAIN
 * AUTH0_CLIENT_ID
 * AUTH0_CLIENT_SECRET
@@ -40,6 +40,8 @@ Populate environment variables:
 * NAMECHEAP_USER_NAME
 * NAMECHEAP_API_USER
 * NAMECHEAP_API_KEY
+* TF_VAR_DEPLOY_APP_CLIENT_ID
+* TF_VAR_DEPLOY_APP_PRIVATE_KEY_BASE64
 
 The `LoadDotEnv.ps1` script in this directory can help load these values from a `.env` file with Powershell.
 
@@ -73,6 +75,30 @@ Namecheap API Access must be enabled.
 #### DNS propagation
 
 Creating the hostname bindings may fail until DNS updates have propagated.
+
+#### GitHub App
+
+`bhs-astro` needs a GitHub App that cannot be created via terraform.
+
+1. New GitHub App named `bhs-astro-deploy`.
+2. Homepage URL: `https://github.com/JasonWeinzierl/bhs-astro`
+3. Uncheck the Webhook option.
+4. Permissions: Actions to Read & write, Contents to Read-only.
+5. Where can this GitHub App be installed? Only on this account.
+
+Once created:
+
+1. Copy the Client ID into your `.env` as TF_VAR_DEPLOY_APP_CLIENT_ID.
+2. Go to Credentials -> Key pairs and click New key.
+3. Encode the downloaded `.pem` file with `base64 -w0 path/to/key.pem` and put it in `.env` as TF_VAR_DEPLOY_APP_PRIVATE_KEY_BASE64.
+
+Then install it:
+
+1. Install App -> Only select repositories -> choose:
+    * `bhs-astro`
+    * `bhs-astro-content-staging`
+    * `bhs-astro-content-production`
+2. Apply terraform so populate necessary GitHub secrets in those repositories.
 
 ## Standards
 

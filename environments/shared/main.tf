@@ -6,6 +6,11 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~>5.16.0"
     }
+
+    github = {
+      source  = "integrations/github"
+      version = "~>6.13.0"
+    }
   }
 
   backend "azurerm" {
@@ -19,6 +24,8 @@ terraform {
 provider "azurerm" {
   features {}
 }
+
+provider "github" {}
 
 data "azurerm_client_config" "current" {}
 
@@ -52,4 +59,28 @@ resource "azurerm_monitor_action_group" "bhs" {
     email_address           = "admin@beltonhistoricalsociety.org"
     use_common_alert_schema = true
   }
+}
+
+locals {
+  deploy_app_repositories = toset([
+    "bhs-astro",
+    "bhs-astro-content-staging",
+    "bhs-astro-content-production",
+  ])
+}
+
+resource "github_actions_variable" "deploy_app_id" {
+  for_each = local.deploy_app_repositories
+
+  repository    = each.value
+  variable_name = "DEPLOY_APP_ID"
+  value         = var.DEPLOY_APP_CLIENT_ID
+}
+
+resource "github_actions_secret" "deploy_app_private_key" {
+  for_each = local.deploy_app_repositories
+
+  repository  = each.value
+  secret_name = "DEPLOY_APP_PRIVATE_KEY"
+  value       = base64decode(var.DEPLOY_APP_PRIVATE_KEY_BASE64)
 }
