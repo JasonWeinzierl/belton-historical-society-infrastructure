@@ -66,3 +66,10 @@ resource "github_actions_environment_variable" "insights_conn_str" {
   variable_name = "APPLICATIONINSIGHTS_CONNECTION_STRING"
   value         = var.insights_conn_str
 }
+
+resource "github_actions_environment_variable" "insights_proxy_url" {
+  repository    = data.github_repository.this.name
+  environment   = github_repository_environment.this.environment
+  variable_name = "APPLICATIONINSIGHTS_PROXY_URL"
+  value         = var.insights_proxy_url
+}

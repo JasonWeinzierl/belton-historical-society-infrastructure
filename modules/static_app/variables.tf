@@ -19,6 +19,11 @@ variable "insights_conn_str" {
   sensitive   = true
 }
 
+variable "insights_proxy_url" {
+  description = "The proxy URL for the Application Insights client ingestion endpoint."
+  type        = string
+}
+
 variable "app_name" {
   description = "The globally unique name for the static app."
   type        = string

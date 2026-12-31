@@ -175,6 +175,7 @@ module "bhs_static" {
   location                  = azurerm_resource_group.bhs.location
   resource_group_name       = azurerm_resource_group.bhs.name
   insights_conn_str         = module.insights.web_insights_conn_str
+  insights_proxy_url        = module.insights.client_ingestion_endpoint
   app_name                  = "staging-bhs-static"
   github_repo_full_name     = "JasonWeinzierl/bhs-astro"
   sendgrid_api_key          = module.web_apps.bhs_web_sendgrid_api_key
