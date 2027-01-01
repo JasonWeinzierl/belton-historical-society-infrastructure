@@ -186,18 +186,19 @@ module "bhs_static" {
   contact_container_sas_url = "${module.private_storage.contact_submissions_url}${module.private_storage.contact_form_sas}"
 }
 
-module "bhs_hostname_root" {
-  count = 1
-
-  source = "../../modules/custom-hostname"
-
-  hostname            = "beltonhistoricalsociety.org"
-  resource_group_name = azurerm_resource_group.bhs.name
-  app_service_name    = module.web_apps.bhs_web_name
+resource "azurerm_static_web_app_custom_domain" "root_txt" {
+  static_web_app_id = module.bhs_static.app_id
+  domain_name       = "beltonhistoricalsociety.org"
+  validation_type   = "dns-txt-token"
 }
+resource "azurerm_static_web_app_custom_domain" "www" {
+  static_web_app_id = module.bhs_static.app_id
+  domain_name       = "www.beltonhistoricalsociety.org"
+  validation_type   = "cname-delegation"
 
-# TODO: set up the A record for the root domain.
-# TODO: move this to custom-hostname module?
+  # This may fail until DNS propagation completes for the www CNAME.
+  depends_on = [namecheap_domain_records.subdomain_beltonhistoricalsociety_org]
+}
 
 resource "namecheap_domain_records" "subdomain_beltonhistoricalsociety_org" {
   domain = "beltonhistoricalsociety.org"
@@ -205,29 +206,33 @@ resource "namecheap_domain_records" "subdomain_beltonhistoricalsociety_org" {
 
   record {
     hostname = "www"
-    address  = "${module.web_apps.bhs_web_name}.azurewebsites.net"
-    ttl      = 1799
+    address  = module.bhs_static.default_host_name
     type     = "CNAME"
   }
 
   record {
-    hostname = "asuid.www"
-    address  = module.web_apps.bhs_web_verification_id
-    ttl      = 1799
-    type     = "TXT"
+    # The root domain, only for production.
+    hostname = "@"
+    address  = module.bhs_static.default_host_name
+    type     = "ALIAS"
+    ttl      = 300
   }
 }
 
-module "bhs_hostname_subdomain" {
-  source = "../../modules/custom-hostname"
+resource "namecheap_domain_records" "root_validation" {
+  domain = "beltonhistoricalsociety.org"
+  mode   = "MERGE"
 
-  hostname            = "www.beltonhistoricalsociety.org"
-  resource_group_name = azurerm_resource_group.bhs.name
-  app_service_name    = module.web_apps.bhs_web_name
+  record {
+    hostname = "@"
+    address  = azurerm_static_web_app_custom_domain.root_txt.validation_token
+    type     = "TXT"
+  }
 
-  depends_on = [
-    namecheap_domain_records.subdomain_beltonhistoricalsociety_org, # NOTE: This may still fail to create until the records have propagated.
-  ]
+  lifecycle {
+    # Azure clears the token after validation completes.
+    ignore_changes = [record]
+  }
 }
 
 module "me" {

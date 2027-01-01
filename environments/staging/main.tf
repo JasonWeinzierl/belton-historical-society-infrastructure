@@ -185,8 +185,14 @@ module "bhs_static" {
   contact_container_sas_url = "${module.private_storage.contact_submissions_url}${module.private_storage.contact_form_sas}"
 }
 
-# TODO: set up the A record for the root domain.
-# TODO: move this to custom-hostname module?
+resource "azurerm_static_web_app_custom_domain" "staging" {
+  static_web_app_id = module.bhs_static.app_id
+  domain_name       = "staging.beltonhistoricalsociety.org"
+  validation_type   = "cname-delegation"
+
+  # This may fail until DNS propagation completes for the staging CNAME.
+  depends_on = [namecheap_domain_records.subdomain_beltonhistoricalsociety_org]
+}
 
 resource "namecheap_domain_records" "subdomain_beltonhistoricalsociety_org" {
   domain = "beltonhistoricalsociety.org"
@@ -194,29 +200,9 @@ resource "namecheap_domain_records" "subdomain_beltonhistoricalsociety_org" {
 
   record {
     hostname = "staging"
-    address  = "${module.web_apps.bhs_web_name}.azurewebsites.net"
-    ttl      = 1799
+    address  = module.bhs_static.default_host_name
     type     = "CNAME"
   }
-
-  record {
-    hostname = "asuid.staging"
-    address  = module.web_apps.bhs_web_verification_id
-    ttl      = 1799
-    type     = "TXT"
-  }
-}
-
-module "bhs_hostname_subdomain" {
-  source = "../../modules/custom-hostname"
-
-  hostname            = "staging.beltonhistoricalsociety.org"
-  resource_group_name = azurerm_resource_group.bhs.name
-  app_service_name    = module.web_apps.bhs_web_name
-
-  depends_on = [
-    namecheap_domain_records.subdomain_beltonhistoricalsociety_org, # NOTE: This may still fail to create until the records have propagated.
-  ]
 }
 
 module "me" {
